@@ -6,9 +6,9 @@ from .ai.router import router as ai_router
 from .api import api as api_router
 
 app = FastAPI(
-    title="B2B Fraud Platform — Backend Demo",
+    title="B2B Fraud Platform",
     version="0.1.0",
-    description="Swagger-first backend demo with optional integrations in DEMO_MODE."
+    description="Swagger-first backend with optional integrations"
 )
 
 origins = [settings.CORS_ORIGINS]
@@ -24,6 +24,6 @@ app.include_router(auth_router)
 app.include_router(ai_router)
 app.include_router(api_router)
 
-@app.get("/health", tags=["meta"])
-def health():
-    return {"ok": True, "demo_mode": settings.DEMO_MODE}
+#@app.get("/health", tags=["meta"])
+#def health():
+    #return {"ok": True, "demo_mode": settings.DEMO_MODE}
